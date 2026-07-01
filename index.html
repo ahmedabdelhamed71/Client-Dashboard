@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Mobile overlay, closes sidebar when tapped -->
+<div class="overlay" id="overlay"></div>
+
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark">L</span>
+      <span class="brand-name">Dashboard</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul class="nav-list">
+        <li class="nav-item active" data-page="Dashboard">
+          <a href="#"><span class="nav-icon">▣</span><span class="nav-label">Dashboard</span></a>
+        </li>
+      </ul>
+
+      <ul class="nav-list nav-list-bottom">
+        <li class="nav-item" data-page="Logout">
+          <a href="#"><span class="nav-icon">⏻</span><span class="nav-label">Logout</span></a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+
+    <!-- ---- TOP NAVBAR ---- -->
+    <header class="topbar">
+      <button class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+        <span class="hamburger"></span>
+      </button>
+
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="Search orders, customers, products…" autocomplete="off">
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <span id="themeIcon">☾</span>
+        </button>
+
+        <button class="icon-btn" id="notifBtn" aria-label="Notifications" title="Notifications">
+          <span>🔔</span>
+          <span class="notif-count" id="notifCount">4</span>
+        </button>
+
+        <div class="user-profile" id="userProfile">
+          <div class="avatar">JM</div>
+          <div class="user-meta">
+            <span class="user-name">Yousef Hamed</span>
+            <span class="user-role">Store Admin</span>
+          </div>
+          <span class="chevron">⌄</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ---- PAGE CONTENT ---- -->
+    <main class="content">
+
+      <div class="content-header fade-in">
+        <div>
+          <h1>Good morning, Yousef</h1>
+          <p class="subtitle">Here's what's happening across your store today.</p>
+        </div>
+        <button class="btn-primary">+ New Order</button>
+      </div>
+
+      <!-- ---- STAT CARDS ---- -->
+      <section class="stats-grid">
+        <article class="stat-card fade-in delay-1">
+          <div class="stat-icon icon-blue">◔</div>
+          <div class="stat-body">
+            <span class="stat-label">Total Users</span>
+            <span class="stat-value" data-target="8420" data-prefix="">0</span>
+            <span class="stat-trend up">▲ 12.4% this month</span>
+          </div>
+        </article>
+
+        <article class="stat-card fade-in delay-2">
+          <div class="stat-icon icon-green">$</div>
+          <div class="stat-body">
+            <span class="stat-label">Revenue</span>
+            <span class="stat-value" data-target="58230" data-prefix="$">$0</span>
+            <span class="stat-trend up">▲ 8.1% this month</span>
+          </div>
+        </article>
+
+        <article class="stat-card fade-in delay-3">
+          <div class="stat-icon icon-amber">▤</div>
+          <div class="stat-body">
+            <span class="stat-label">Orders</span>
+            <span class="stat-value" data-target="1284" data-prefix="">0</span>
+            <span class="stat-trend down">▼ 2.3% this month</span>
+          </div>
+        </article>
+
+        <article class="stat-card fade-in delay-4">
+          <div class="stat-icon icon-purple">▲</div>
+          <div class="stat-body">
+            <span class="stat-label">Growth</span>
+            <span class="stat-value" data-target="24" data-prefix="" data-suffix="%">0%</span>
+            <span class="stat-trend up">▲ 4.6% this month</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- ---- CHART + ACTIVITY ---- -->
+      <section class="mid-grid">
+
+        <article class="panel chart-panel fade-in">
+          <div class="panel-header">
+            <div>
+              <h2>Sales Overview</h2>
+              <p class="panel-sub">Weekly revenue, last 7 days</p>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-dot"></span> Revenue
+            </div>
+          </div>
+          <div class="chart" id="salesChart">
+            <!-- bars injected by JS -->
+          </div>
+        </article>
+
+        <article class="panel activity-panel fade-in">
+          <div class="panel-header">
+            <h2>Recent Activity</h2>
+          </div>
+          <ul class="activity-list" id="activityList">
+            <!-- items injected by JS -->
+          </ul>
+        </article>
+
+      </section>
+
+      <!-- ---- RECENT ORDERS TABLE ---- -->
+      <section class="panel table-panel fade-in">
+        <div class="panel-header">
+          <div>
+            <h2>Recent Orders</h2>
+            <p class="panel-sub">Latest transactions across your store</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="orders-table" id="ordersTable">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody">
+              <!-- rows injected by JS -->
+            </tbody>
+          </table>
+          <p class="no-results" id="noResults" hidden>No orders match your search.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
