@@ -3,183 +3,402 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ledger — Admin Dashboard</title>
+<title>Contact Yousef — Let's build something exact</title>
+<meta name="description" content="Get in touch with the Ypusef team. We reply within one business day.">
+
+<!-- Fonts: Sora for display, Inter for body, JetBrains Mono for utility labels -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-theme="light">
 
-<!-- Mobile overlay, closes sidebar when tapped -->
-<div class="overlay" id="overlay"></div>
+<!-- Custom cursor -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
 
-<div class="app">
+<!-- ============ NAVIGATION ============ -->
+<header class="navbar" id="navbar">
+  <div class="navbar__inner">
+    <a href="#top" class="brand" aria-label="Yousef home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+          <circle cx="15" cy="15" r="13" stroke="url(#navGrad)" stroke-width="2"/>
+          <circle cx="15" cy="15" r="4" fill="url(#navGrad)"/>
+          <defs>
+            <linearGradient id="navGrad" x1="0" y1="0" x2="30" y2="30">
+              <stop offset="0" stop-color="var(--primary)"/>
+              <stop offset="1" stop-color="var(--primary-2)"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="brand__name">Yousef</span>
+    </a>
 
-  <!-- ============ SIDEBAR ============ -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-brand">
-      <span class="brand-mark">L</span>
-      <span class="brand-name">Dashboard</span>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#product">Product</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact" class="active">Contact</a>
+    </nav>
+
+    <div class="navbar__actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a href="#contact" class="btn btn--ghost btn--small">Sign in</a>
+      <a href="#contact" class="btn btn--gradient btn--small">
+        <span>Get started</span>
+      </a>
     </div>
 
-    <nav class="sidebar-nav">
-      <ul class="nav-list">
-        <li class="nav-item active" data-page="Dashboard">
-          <a href="#"><span class="nav-icon">▣</span><span class="nav-label">Dashboard</span></a>
-        </li>
-      </ul>
+    <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
 
-      <ul class="nav-list nav-list-bottom">
-        <li class="nav-item" data-page="Logout">
-          <a href="#"><span class="nav-icon">⏻</span><span class="nav-label">Logout</span></a>
-        </li>
-      </ul>
-    </nav>
-  </aside>
+<main id="top">
 
-  <!-- ============ MAIN ============ -->
-  <div class="main">
+  <!-- ============ HERO / CONTACT SPLIT ============ -->
+  <section class="contact" id="contact">
+    <div class="contact__grid">
 
-    <!-- ---- TOP NAVBAR ---- -->
-    <header class="topbar">
-      <button class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
-        <span class="hamburger"></span>
-      </button>
+      <!-- LEFT: brand info + signature animation -->
+      <div class="contact__info reveal" data-reveal>
+        <p class="eyebrow">Contact</p>
+        <h1 class="contact__title">Let's connect the dots.</h1>
+        <p class="contact__lead">
+          Tell us what you're building and we'll route you to the right person —
+          usually within one business day. No forms into the void, no auto-replies pretending to be human.
+        </p>
 
-      <div class="search-box">
-        <span class="search-icon">⌕</span>
-        <input type="text" id="searchInput" placeholder="Search orders, customers, products…" autocomplete="off">
-      </div>
+        <!-- Signature illustration: orbiting constellation representing "connection" -->
+        <div class="constellation" aria-hidden="true">
+          <svg viewBox="0 0 480 420" class="constellation__svg">
+            <defs>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="var(--primary)" stop-opacity="0.7"/>
+                <stop offset="1" stop-color="var(--primary-2)" stop-opacity="0.1"/>
+              </linearGradient>
+              <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="var(--primary)" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
 
-      <div class="topbar-actions">
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
-          <span id="themeIcon">☾</span>
-        </button>
+            <circle cx="240" cy="210" r="150" fill="url(#glowGrad)" class="constellation__glow"/>
 
-        <button class="icon-btn" id="notifBtn" aria-label="Notifications" title="Notifications">
-          <span>🔔</span>
-          <span class="notif-count" id="notifCount">4</span>
-        </button>
+            <g class="constellation__lines" stroke="url(#lineGrad)" stroke-width="1.4" fill="none">
+              <line x1="240" y1="210" x2="110" y2="120"/>
+              <line x1="240" y1="210" x2="360" y2="90"/>
+              <line x1="240" y1="210" x2="380" y2="260"/>
+              <line x1="240" y1="210" x2="150" y2="320"/>
+              <line x1="240" y1="210" x2="90" y2="250"/>
+              <line x1="110" y1="120" x2="360" y2="90"/>
+              <line x1="380" y1="260" x2="150" y2="320"/>
+            </g>
 
-        <div class="user-profile" id="userProfile">
-          <div class="avatar">JM</div>
-          <div class="user-meta">
-            <span class="user-name">Yousef Hamed</span>
-            <span class="user-role">Store Admin</span>
-          </div>
-          <span class="chevron">⌄</span>
+            <g class="constellation__nodes">
+              <circle cx="240" cy="210" r="10" class="node node--core"/>
+              <circle cx="110" cy="120" r="6" class="node"/>
+              <circle cx="360" cy="90" r="5" class="node"/>
+              <circle cx="380" cy="260" r="7" class="node"/>
+              <circle cx="150" cy="320" r="6" class="node"/>
+              <circle cx="90" cy="250" r="4" class="node"/>
+            </g>
+          </svg>
         </div>
-      </div>
-    </header>
 
-    <!-- ---- PAGE CONTENT ---- -->
-    <main class="content">
-
-      <div class="content-header fade-in">
-        <div>
-          <h1>Good morning, Yousef</h1>
-          <p class="subtitle">Here's what's happening across your store today.</p>
-        </div>
-        <button class="btn-primary">+ New Order</button>
-      </div>
-
-      <!-- ---- STAT CARDS ---- -->
-      <section class="stats-grid">
-        <article class="stat-card fade-in delay-1">
-          <div class="stat-icon icon-blue">◔</div>
-          <div class="stat-body">
-            <span class="stat-label">Total Users</span>
-            <span class="stat-value" data-target="8420" data-prefix="">0</span>
-            <span class="stat-trend up">▲ 12.4% this month</span>
-          </div>
-        </article>
-
-        <article class="stat-card fade-in delay-2">
-          <div class="stat-icon icon-green">$</div>
-          <div class="stat-body">
-            <span class="stat-label">Revenue</span>
-            <span class="stat-value" data-target="58230" data-prefix="$">$0</span>
-            <span class="stat-trend up">▲ 8.1% this month</span>
-          </div>
-        </article>
-
-        <article class="stat-card fade-in delay-3">
-          <div class="stat-icon icon-amber">▤</div>
-          <div class="stat-body">
-            <span class="stat-label">Orders</span>
-            <span class="stat-value" data-target="1284" data-prefix="">0</span>
-            <span class="stat-trend down">▼ 2.3% this month</span>
-          </div>
-        </article>
-
-        <article class="stat-card fade-in delay-4">
-          <div class="stat-icon icon-purple">▲</div>
-          <div class="stat-body">
-            <span class="stat-label">Growth</span>
-            <span class="stat-value" data-target="24" data-prefix="" data-suffix="%">0%</span>
-            <span class="stat-trend up">▲ 4.6% this month</span>
-          </div>
-        </article>
-      </section>
-
-      <!-- ---- CHART + ACTIVITY ---- -->
-      <section class="mid-grid">
-
-        <article class="panel chart-panel fade-in">
-          <div class="panel-header">
+        <ul class="contact__points">
+          <li>
+            <span class="point-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6 12 13 2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+            </span>
             <div>
-              <h2>Sales Overview</h2>
-              <p class="panel-sub">Weekly revenue, last 7 days</p>
+              <button class="copy-email" id="copyEmail" type="button" aria-label="Copy email address hello@Yousef.io">
+                hello@Yousef.io
+                <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+              <span class="point-sub">We reply within 24 hours</span>
             </div>
-            <div class="chart-legend">
-              <span class="legend-dot"></span> Revenue
+          </li>
+          <li>
+            <span class="point-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <div>
+              <a class="tel-link" href="tel:+14155550132">+1 (415) 555-0132</a>
+              <span class="point-sub">Mon–Fri, 9am–6pm PT</span>
+            </div>
+          </li>
+          <li>
+            <span class="point-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div>
+              <span class="point-static">548 Market Street, San Francisco, CA</span>
+              <span class="point-sub">Visits by appointment only</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="social-row" aria-label="Social media">
+          <a href="#" class="social-btn" aria-label="Yousef on X">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7l-5.5-6.8L4.5 22H1.3l8.2-9.3L1 2h7.2l5 6.3L18.9 2Zm-1.2 18h1.7L7.4 4H5.6l12.1 16Z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Yousef on LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.58c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.68H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.29 2.38 4.29 5.48v6.26ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Yousef on GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.5c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.1.39-1.99 1.03-2.7-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.9-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.71 1.03 1.6 1.03 2.7 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: glassmorphism form card -->
+      <div class="contact__form-wrap reveal" data-reveal data-reveal-delay="120">
+        <form class="glass-card" id="contactForm" novalidate>
+          <div class="glass-card__glow" aria-hidden="true"></div>
+
+          <h2 class="form-title">Send us a message</h2>
+          <p class="form-subtitle">Fields marked <span class="req">*</span> are required.</p>
+
+          <!-- Full Name -->
+          <div class="field" data-field="fullName">
+            <input type="text" id="fullName" name="fullName" class="field__input" placeholder=" " autocomplete="name" required aria-required="true" aria-describedby="fullName-error">
+            <label for="fullName" class="field__label">Full name <span class="req">*</span></label>
+            <span class="field__status" aria-hidden="true">
+              <svg class="icon-valid" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <svg class="icon-invalid" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12.5"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </span>
+            <p class="field__error" id="fullName-error" role="alert">Enter at least 3 letters, no numbers.</p>
+          </div>
+
+          <!-- Email + Phone -->
+          <div class="field-row">
+            <div class="field" data-field="email">
+              <input type="email" id="email" name="email" class="field__input" placeholder=" " autocomplete="email" required aria-required="true" aria-describedby="email-error">
+              <label for="email" class="field__label">Email address <span class="req">*</span></label>
+              <span class="field__status" aria-hidden="true">
+                <svg class="icon-valid" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg class="icon-invalid" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12.5"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </span>
+              <p class="field__error" id="email-error" role="alert">Enter a valid email address.</p>
+            </div>
+
+            <div class="field" data-field="phone">
+              <input type="tel" id="phone" name="phone" class="field__input" placeholder=" " autocomplete="tel" required aria-required="true" aria-describedby="phone-error">
+              <label for="phone" class="field__label">Phone number <span class="req">*</span></label>
+              <span class="field__status" aria-hidden="true">
+                <svg class="icon-valid" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg class="icon-invalid" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12.5"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </span>
+              <p class="field__error" id="phone-error" role="alert">Numbers only, optional leading +.</p>
             </div>
           </div>
-          <div class="chart" id="salesChart">
-            <!-- bars injected by JS -->
+
+          <!-- Company (optional) -->
+          <div class="field" data-field="company">
+            <input type="text" id="company" name="company" class="field__input" placeholder=" " autocomplete="organization">
+            <label for="company" class="field__label">Company name <span class="optional">(optional)</span></label>
           </div>
-        </article>
 
-        <article class="panel activity-panel fade-in">
-          <div class="panel-header">
-            <h2>Recent Activity</h2>
+          <!-- Subject -->
+          <div class="field" data-field="subject">
+            <input type="text" id="subject" name="subject" class="field__input" placeholder=" " required aria-required="true" aria-describedby="subject-error">
+            <label for="subject" class="field__label">Subject <span class="req">*</span></label>
+            <span class="field__status" aria-hidden="true">
+              <svg class="icon-valid" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <svg class="icon-invalid" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12.5"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </span>
+            <p class="field__error" id="subject-error" role="alert">Subject needs at least 5 characters.</p>
           </div>
-          <ul class="activity-list" id="activityList">
-            <!-- items injected by JS -->
-          </ul>
-        </article>
 
-      </section>
+          <!-- Message -->
+          <div class="field field--textarea" data-field="message">
+            <textarea id="message" name="message" class="field__input" placeholder=" " rows="4" required aria-required="true" aria-describedby="message-error message-count" maxlength="500"></textarea>
+            <label for="message" class="field__label">Message <span class="req">*</span></label>
+            <span class="field__status" aria-hidden="true">
+              <svg class="icon-valid" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <svg class="icon-invalid" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12.5"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </span>
+            <div class="field__footer">
+              <p class="field__error" id="message-error" role="alert">Between 20 and 500 characters.</p>
+              <span class="char-count" id="message-count">0 / 500</span>
+            </div>
+          </div>
 
-      <!-- ---- RECENT ORDERS TABLE ---- -->
-      <section class="panel table-panel fade-in">
-        <div class="panel-header">
-          <div>
-            <h2>Recent Orders</h2>
-            <p class="panel-sub">Latest transactions across your store</p>
+          <!-- Terms -->
+          <label class="checkbox-field" for="terms">
+            <input type="checkbox" id="terms" name="terms" required aria-required="true" aria-describedby="terms-error">
+            <span class="checkbox-box" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span class="checkbox-text">I agree to the <a href="#" tabindex="-1">Terms of Service</a> and <a href="#" tabindex="-1">Privacy Policy</a>.</span>
+          </label>
+          <p class="field__error" id="terms-error" role="alert">You must accept the terms to continue.</p>
+
+          <button type="submit" class="btn btn--gradient btn--submit" id="submitBtn" disabled>
+            <span class="btn__label">Send message</span>
+            <span class="btn__spinner" aria-hidden="true"></span>
+            <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+
+          <p class="form-privacy">Protected by end-to-end encryption. We never sell your data.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MAP ============ -->
+  <section class="map-section reveal" data-reveal>
+    <div class="map-section__inner">
+      <div class="map-section__text">
+        <p class="eyebrow">Visit</p>
+        <h2>Find us on the map</h2>
+        <p>Our studio sits two blocks from Embarcadero station. Coffee's on us if you swing by.</p>
+      </div>
+      <div class="map-embed" role="img" aria-label="Map placeholder showing Yousef office location in San Francisco">
+        <svg viewBox="0 0 800 320" class="map-embed__svg" aria-hidden="true">
+          <rect width="800" height="320" fill="var(--map-bg)"/>
+          <g stroke="var(--map-line)" stroke-width="1">
+            <path d="M0 60 H800 M0 140 H800 M0 220 H800 M0 300 H800"/>
+            <path d="M100 0 V320 M260 0 V320 M420 0 V320 M580 0 V320 M740 0 V320"/>
+          </g>
+          <path d="M0 180 C 150 120, 300 260, 460 150 S 700 90, 800 160" stroke="var(--primary)" stroke-width="4" fill="none" opacity="0.55"/>
+          <circle cx="460" cy="150" r="9" fill="var(--primary)"/>
+          <circle cx="460" cy="150" r="18" fill="var(--primary)" opacity="0.25" class="map-pulse"/>
+        </svg>
+        <span class="map-pin-label">Yousef HQ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq reveal" data-reveal>
+    <div class="faq__inner">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions people usually ask first</h2>
+
+      <div class="accordion" id="accordion">
+        <div class="accordion__item">
+          <h3>
+            <button class="accordion__trigger" aria-expanded="true" aria-controls="faq-1">
+              How fast will I hear back?
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faq-1">
+            <p>Every message is routed to a human on the same team you'd be working with. Most people hear back within one business day, often sooner.</p>
           </div>
         </div>
 
-        <div class="table-wrap">
-          <table class="orders-table" id="ordersTable">
-            <thead>
-              <tr>
-                <th>Order ID</th>
-                <th>Customer</th>
-                <th>Product</th>
-                <th>Status</th>
-                <th>Date</th>
-              </tr>
-            </thead>
-            <tbody id="ordersBody">
-              <!-- rows injected by JS -->
-            </tbody>
-          </table>
-          <p class="no-results" id="noResults" hidden>No orders match your search.</p>
+        <div class="accordion__item">
+          <h3>
+            <button class="accordion__trigger" aria-expanded="false" aria-controls="faq-2">
+              Do you offer onboarding calls?
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faq-2">
+            <p>Yes. Every new team gets a 30-minute setup call with an engineer, not a sales rep, to make sure your first integration actually works.</p>
+          </div>
         </div>
-      </section>
 
-    </main>
+        <div class="accordion__item">
+          <h3>
+            <button class="accordion__trigger" aria-expanded="false" aria-controls="faq-3">
+              Can I get support outside business hours?
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faq-3">
+            <p>Paid plans include 24/5 chat support, and enterprise plans include an on-call rotation for production incidents.</p>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <h3>
+            <button class="accordion__trigger" aria-expanded="false" aria-controls="faq-4">
+              Where is Yousef based?
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faq-4">
+            <p>Our main studio is in San Francisco, with a distributed team across nine time zones covering support around the clock.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 30 30" fill="none">
+          <circle cx="15" cy="15" r="13" stroke="url(#footGrad)" stroke-width="2"/>
+          <circle cx="15" cy="15" r="4" fill="url(#footGrad)"/>
+          <defs>
+            <linearGradient id="footGrad" x1="0" y1="0" x2="30" y2="30">
+              <stop offset="0" stop-color="var(--primary)"/>
+              <stop offset="1" stop-color="var(--primary-2)"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span>Yousef</span>
+    </div>
+
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="#product">Product</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="social-row social-row--footer" aria-label="Social media">
+      <a href="#" class="social-btn" aria-label="Yousef on X">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7l-5.5-6.8L4.5 22H1.3l8.2-9.3L1 2h7.2l5 6.3L18.9 2Zm-1.2 18h1.7L7.4 4H5.6l12.1 16Z"/></svg>
+      </a>
+      <a href="#" class="social-btn" aria-label="Yousef on LinkedIn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.58c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.68H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.29 2.38 4.29 5.48v6.26ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+      </a>
+      <a href="#" class="social-btn" aria-label="Yousef on GitHub">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.5c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.1.39-1.99 1.03-2.7-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.9-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.71 1.03 1.6 1.03 2.7 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <p>&copy; <span id="year"></span> Yousef, Inc. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ============ BACK TO TOP ============ -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<!-- ============ TOASTS ============ -->
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ============ SUCCESS MODAL ============ -->
+<div class="modal-overlay" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle" hidden>
+  <div class="modal-card">
+    <div class="modal-check">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h3 id="successTitle">Message sent</h3>
+    <p>Thanks for reaching out — a real person will reply to your inbox within one business day.</p>
+    <button class="btn btn--gradient btn--small" id="closeModal" type="button">Done</button>
   </div>
 </div>
 
